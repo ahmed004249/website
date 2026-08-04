@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sudan Travel | Passenger Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="passenger.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">
+        <span class="brand-window"></span>
+        <span class="brand-wheel brand-wheel-left"></span>
+        <span class="brand-wheel brand-wheel-right"></span>
+      </span>
+
+      <span class="brand-copy">
+        <strong data-en="Sudan Travel" data-ar="سفر السودان">Sudan Travel</strong>
+        <small data-en="Book your trip with confidence" data-ar="احجز رحلتك بكل ثقة">
+          Book your trip with confidence
+        </small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="trips.html" data-en="Trips" data-ar="الرحلات">Trips</a>
+      <a href="seats.html" data-en="Seat Selection" data-ar="اختيار المقعد">Seat Selection</a>
+      <a class="active" href="passenger.html" data-en="Passenger Details" data-ar="بيانات المسافر">Passenger Details</a>
+    </nav>
+
+    <div id="liveClock" class="live-clock" aria-live="polite"></div>
+
+    <button id="languageButton" class="language-button" type="button">
+      <span>🌐</span>
+      <span id="languageLabel">العربية</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="passenger-hero">
+    <div class="container passenger-hero-inner">
+      <div>
+        <span class="section-label" data-en="Passenger Information" data-ar="معلومات المسافر">
+          Passenger Information
+        </span>
+
+        <h1 data-en="Enter passenger details" data-ar="أدخل بيانات المسافر">
+          Enter passenger details
+        </h1>
+
+        <p data-en="Complete all required fields carefully before moving to the booking review."
+           data-ar="أكمل جميع الحقول المطلوبة بعناية قبل الانتقال إلى مراجعة الحجز.">
+          Complete all required fields carefully before moving to the booking review.
+        </p>
+      </div>
+
+      <div class="step-badge" data-en="Step 3 of 4" data-ar="الخطوة 3 من 4">
+        Step 3 of 4
+      </div>
+    </div>
+  </section>
+
+  <section class="container passenger-layout">
+
+    <aside class="booking-summary">
+      <div class="booking-summary-title" data-en="Booking Summary" data-ar="ملخص الحجز">
+        Booking Summary
+      </div>
+
+      <div class="booking-summary-body">
+        <ul class="booking-summary-list">
+          <li>
+            <span data-en="Company" data-ar="الشركة">Company</span>
+            <strong id="summaryCompany"></strong>
+          </li>
+
+          <li>
+            <span data-en="Route" data-ar="المسار">Route</span>
+            <strong id="summaryRoute"></strong>
+          </li>
+
+          <li>
+            <span data-en="Travel Date" data-ar="تاريخ السفر">Travel Date</span>
+            <strong id="summaryDate"></strong>
+          </li>
+
+          <li>
+            <span data-en="Departure" data-ar="وقت المغادرة">Departure</span>
+            <strong id="summaryDeparture"></strong>
+          </li>
+
+          <li>
+            <span data-en="Seat" data-ar="المقعد">Seat</span>
+            <strong id="summarySeat"></strong>
+          </li>
+
+          <li>
+            <span data-en="Price" data-ar="السعر">Price</span>
+            <strong id="summaryPrice"></strong>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="passenger-card">
+      <div class="passenger-card-heading">
+        <h2 data-en="Passenger Details" data-ar="بيانات المسافر">Passenger Details</h2>
+
+        <p data-en="Fields marked with an asterisk are required."
+           data-ar="الحقول التي تحمل علامة النجمة إجبارية.">
+          Fields marked with an asterisk are required.
+        </p>
+      </div>
+
+      <form id="passengerForm" class="passenger-form">
+
+        <div class="form-field full">
+          <label for="fullName">
+            <span data-en="Full Name" data-ar="الاسم الكامل">Full Name</span>
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="fullName"
+            name="fullName"
+            type="text"
+            required
+            minlength="3"
+            maxlength="80"
+            pattern="[A-Za-z\u0600-\u06FF ]+"
+            autocomplete="name">
+
+          <small class="field-help"
+                 data-en="Letters and spaces only."
+                 data-ar="يسمح بالحروف والمسافات فقط.">
+            Letters and spaces only.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">
+            <span data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</span>
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            required
+            inputmode="numeric"
+            minlength="8"
+            maxlength="15"
+            pattern="[0-9]{8,15}"
+            autocomplete="tel">
+
+          <small class="field-help"
+                 data-en="Numbers only, 8 to 15 digits."
+                 data-ar="أرقام فقط، من 8 إلى 15 رقماً.">
+            Numbers only, 8 to 15 digits.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label for="idNumber">
+            <span data-en="National ID or Passport Number" data-ar="الرقم الوطني أو رقم الجواز">
+              National ID or Passport Number
+            </span>
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="idNumber"
+            name="idNumber"
+            type="text"
+            required
+            minlength="4"
+            maxlength="30"
+            pattern="[A-Za-z0-9\u0600-\u06FF]+">
+
+          <small class="field-help"
+                 data-en="Letters and numbers only."
+                 data-ar="يسمح بالحروف والأرقام فقط.">
+            Letters and numbers only.
+          </small>
+        </div>
+
+        <div class="form-field">
+          <label for="gender">
+            <span data-en="Gender" data-ar="النوع">Gender</span>
+            <span class="required">*</span>
+          </label>
+
+          <select id="gender" name="gender" required>
+            <option value="" data-en="Select gender" data-ar="اختر النوع">Select gender</option>
+            <option value="male" data-en="Male" data-ar="ذكر">Male</option>
+            <option value="female" data-en="Female" data-ar="أنثى">Female</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="emergencyPhone">
+            <span data-en="Emergency Phone" data-ar="رقم الواتساب">WhatsApp Phone</span>
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="emergencyPhone"
+            name="emergencyPhone"
+            type="tel"
+            required
+            inputmode="numeric"
+            minlength="8"
+            maxlength="15"
+            pattern="[0-9]{8,15}">
+
+          <small class="field-help"
+                 data-en="Numbers only, 8 to 15 digits."
+                 data-ar="أرقام فقط، من 8 إلى 15 رقماً.">
+            Numbers only, 8 to 15 digits.
+          </small>
+        </div>
+
+        <div class="form-actions">
+          <a class="secondary-button" href="seats.html"
+             data-en="Back to Seats" data-ar="الرجوع للمقاعد">
+            Back to Seats
+          </a>
+
+          <a href="review.html"><button class="primary-button" type="submit"
+                  data-en="Continue" data-ar="متابعة">
+            Continue
+          </button></a>
+        </div>
+
+      </form>
+
+      <div id="formMessage" class="form-message" aria-live="polite"></div>
+    </section>
+
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+
+    <section class="footer-brand">
+      <a class="brand footer-logo" href="index.html">
+        <span class="brand-icon footer-brand-icon">
+          <span class="brand-window"></span>
+          <span class="brand-wheel brand-wheel-left"></span>
+          <span class="brand-wheel brand-wheel-right"></span>
+        </span>
+
+        <span class="brand-copy">
+          <strong data-en="Sudan Travel" data-ar="سفر السودان">Sudan Travel</strong>
+          <small data-en="Book your trip with confidence" data-ar="احجز رحلتك بكل ثقة">
+            Book your trip with confidence
+          </small>
+        </span>
+      </a>
+    </section>
+
+    <section class="footer-column">
+      <h4 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+      <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="trips.html" data-en="Trips" data-ar="الرحلات">Trips</a>
+      <a href="seats.html" data-en="Seat Selection" data-ar="اختيار المقعد">Seat Selection</a>
+    </section>
+
+    <section class="footer-column">
+      <h4 data-en="Contact" data-ar="تواصل معنا">Contact</h4>
+      <p data-en="Customer support is available for booking assistance."
+         data-ar="خدمة العملاء متاحة للمساعدة في الحجز.">
+        Customer support is available for booking assistance.
+      </p>
+    </section>
+
+  </div>
+</footer>
+
+<script src="common.js"></script>
+<script src="passenger.js"></script>
+</body>
+</html>
